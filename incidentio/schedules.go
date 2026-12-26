@@ -3,6 +3,7 @@ package incidentio
 import (
 	"context"
 	"fmt"
+	"iter"
 	"net/http"
 	"net/url"
 	"time"
@@ -189,14 +190,25 @@ type UpdateOverrideOptions struct {
 	EndAt      Timestamp     `json:"end_at"`
 }
 
-// List returns a list of schedules.
-func (s *SchedulesService) List(ctx context.Context, opts *ScheduleListOptions) ([]*Schedule, *http.Response, error) {
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (opts *ScheduleListOptions) query() url.Values {
 	q := url.Values{}
 	if opts != nil {
 		opts.apply(q)
 	}
 
-	return getKey[[]*Schedule](ctx, s.client, "GET", "v2/schedules", q, nil, "schedules")
+	return q
+}
+
+// List returns a list of schedules.
+func (s *SchedulesService) List(ctx context.Context, opts *ScheduleListOptions) ([]*Schedule, *http.Response, error) {
+	return getKey[[]*Schedule](ctx, s.client, "GET", "v2/schedules", opts.query(), nil, "schedules")
+}
+
+// ListAll iterates over all schedules, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *SchedulesService) ListAll(ctx context.Context, opts *ScheduleListOptions) iter.Seq2[*Schedule, error] {
+	return listAll[*Schedule](ctx, s.client, "v2/schedules", opts.query(), "schedules")
 }
 
 // Get returns a single schedule.
@@ -230,8 +242,8 @@ func (s *SchedulesService) ListEntries(ctx context.Context, scheduleID string, o
 	return getKey[*ScheduleEntries](ctx, s.client, "GET", "v2/schedule_entries", q, nil, "schedule_entries")
 }
 
-// ListOverrides returns overrides for a schedule.
-func (s *SchedulesService) ListOverrides(ctx context.Context, scheduleID string, opts *ListOverridesOptions) ([]*Override, *http.Response, error) {
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (opts *ListOverridesOptions) query(scheduleID string) url.Values {
 	q := url.Values{"schedule_id": {scheduleID}}
 	if opts != nil {
 		opts.apply(q)
@@ -243,7 +255,18 @@ func (s *SchedulesService) ListOverrides(ctx context.Context, scheduleID string,
 		}
 	}
 
-	return getKey[[]*Override](ctx, s.client, "GET", "v2/schedule_overrides", q, nil, "overrides")
+	return q
+}
+
+// ListOverrides returns overrides for a schedule.
+func (s *SchedulesService) ListOverrides(ctx context.Context, scheduleID string, opts *ListOverridesOptions) ([]*Override, *http.Response, error) {
+	return getKey[[]*Override](ctx, s.client, "GET", "v2/schedule_overrides", opts.query(scheduleID), nil, "overrides")
+}
+
+// ListAllOverrides iterates over all overrides for a schedule, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *SchedulesService) ListAllOverrides(ctx context.Context, scheduleID string, opts *ListOverridesOptions) iter.Seq2[*Override, error] {
+	return listAll[*Override](ctx, s.client, "v2/schedule_overrides", opts.query(scheduleID), "overrides")
 }
 
 // GetOverride returns a single override.

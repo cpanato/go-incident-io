@@ -2,6 +2,7 @@ package incidentio
 
 import (
 	"context"
+	"iter"
 	"net/http"
 	"net/url"
 )
@@ -40,8 +41,8 @@ type CreateIncidentTimelineItemOptions struct {
 	Description    string `json:"description,omitempty"`
 }
 
-// List returns timeline items.
-func (s *IncidentTimelineItemsService) List(ctx context.Context, opts *IncidentTimelineItemListOptions) ([]*IncidentTimelineItem, *http.Response, error) {
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (opts *IncidentTimelineItemListOptions) query() url.Values {
 	q := url.Values{}
 	if opts != nil {
 		opts.apply(q)
@@ -50,7 +51,18 @@ func (s *IncidentTimelineItemsService) List(ctx context.Context, opts *IncidentT
 		}
 	}
 
-	return getKey[[]*IncidentTimelineItem](ctx, s.client, "GET", "v2/incident_timeline_items", q, nil, "incident_timeline_items")
+	return q
+}
+
+// List returns timeline items.
+func (s *IncidentTimelineItemsService) List(ctx context.Context, opts *IncidentTimelineItemListOptions) ([]*IncidentTimelineItem, *http.Response, error) {
+	return getKey[[]*IncidentTimelineItem](ctx, s.client, "GET", "v2/incident_timeline_items", opts.query(), nil, "incident_timeline_items")
+}
+
+// ListAll iterates over all timeline items, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *IncidentTimelineItemsService) ListAll(ctx context.Context, opts *IncidentTimelineItemListOptions) iter.Seq2[*IncidentTimelineItem, error] {
+	return listAll[*IncidentTimelineItem](ctx, s.client, "v2/incident_timeline_items", opts.query(), "incident_timeline_items")
 }
 
 // Create adds an item to an incident's timeline.

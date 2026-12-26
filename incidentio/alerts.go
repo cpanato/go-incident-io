@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"iter"
 	"net/http"
 	"net/url"
 )
@@ -75,8 +76,8 @@ type AlertListOptions struct {
 	IncludeMaintenanceWindow Filter
 }
 
-// List returns alerts.
-func (s *AlertsService) List(ctx context.Context, opts *AlertListOptions) ([]*Alert, *http.Response, error) {
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (opts *AlertListOptions) query() url.Values {
 	q := url.Values{}
 	if opts != nil {
 		opts.apply(q)
@@ -95,7 +96,18 @@ func (s *AlertsService) List(ctx context.Context, opts *AlertListOptions) ([]*Al
 		}
 	}
 
-	return getKey[[]*Alert](ctx, s.client, "GET", "v2/alerts", q, nil, "alerts")
+	return q
+}
+
+// List returns alerts.
+func (s *AlertsService) List(ctx context.Context, opts *AlertListOptions) ([]*Alert, *http.Response, error) {
+	return getKey[[]*Alert](ctx, s.client, "GET", "v2/alerts", opts.query(), nil, "alerts")
+}
+
+// ListAll iterates over all alerts, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *AlertsService) ListAll(ctx context.Context, opts *AlertListOptions) iter.Seq2[*Alert, error] {
+	return listAll[*Alert](ctx, s.client, "v2/alerts", opts.query(), "alerts")
 }
 
 // Get returns a single alert.

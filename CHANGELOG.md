@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `ListAll` iterators that follow pagination for incidents, incident updates,
+  incident timeline items, actions, alerts, schedules, users and catalog entries,
+  and `Schedules.ListAllOverrides`.
+
 ## [0.1.0] - 2026-10-10
 
 First tagged release.
@@ -35,4 +43,5 @@ First tagged release.
 - Use Go 1.27.2 in CI and update golangci-lint to v2.14 (#15).
 - Raise test coverage to over 97% (#17).
 
+[Unreleased]: https://github.com/cpanato/go-incident-io/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/cpanato/go-incident-io/releases/tag/v0.1.0

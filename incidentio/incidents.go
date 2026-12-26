@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
+	"iter"
 	"net/http"
 	"net/url"
 )
@@ -231,12 +232,23 @@ func addFilter(q url.Values, key string, f Filter) {
 	}
 }
 
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (o *IncidentListOptions) query() url.Values {
+	q := url.Values{}
+	o.apply(q)
+
+	return q
+}
+
 // List returns a list of incidents.
 func (s *IncidentsService) List(ctx context.Context, opts *IncidentListOptions) ([]*Incident, *http.Response, error) {
-	q := url.Values{}
-	opts.apply(q)
+	return getKey[[]*Incident](ctx, s.client, "GET", "v2/incidents", opts.query(), nil, "incidents")
+}
 
-	return getKey[[]*Incident](ctx, s.client, "GET", "v2/incidents", q, nil, "incidents")
+// ListAll iterates over all incidents, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *IncidentsService) ListAll(ctx context.Context, opts *IncidentListOptions) iter.Seq2[*Incident, error] {
+	return listAll[*Incident](ctx, s.client, "v2/incidents", opts.query(), "incidents")
 }
 
 // Get returns a single incident.

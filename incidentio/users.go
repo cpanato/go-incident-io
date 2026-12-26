@@ -3,6 +3,7 @@ package incidentio
 import (
 	"context"
 	"fmt"
+	"iter"
 	"net/http"
 	"net/url"
 )
@@ -36,8 +37,8 @@ type UserListOptions struct {
 	IncludeInactive bool
 }
 
-// List returns a list of users.
-func (s *UsersService) List(ctx context.Context, opts *UserListOptions) ([]*User, *http.Response, error) {
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (opts *UserListOptions) query() url.Values {
 	q := url.Values{}
 	if opts != nil {
 		opts.apply(q)
@@ -52,7 +53,18 @@ func (s *UsersService) List(ctx context.Context, opts *UserListOptions) ([]*User
 		}
 	}
 
-	return getKey[[]*User](ctx, s.client, "GET", "v2/users", q, nil, "users")
+	return q
+}
+
+// List returns a list of users.
+func (s *UsersService) List(ctx context.Context, opts *UserListOptions) ([]*User, *http.Response, error) {
+	return getKey[[]*User](ctx, s.client, "GET", "v2/users", opts.query(), nil, "users")
+}
+
+// ListAll iterates over all users, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *UsersService) ListAll(ctx context.Context, opts *UserListOptions) iter.Seq2[*User, error] {
+	return listAll[*User](ctx, s.client, "v2/users", opts.query(), "users")
 }
 
 // Get returns a single user.

@@ -205,19 +205,24 @@ if err != nil {
 
 ### Pagination
 
-List options embed `ListOptions` (`PageSize` and `After`). The cursor is the ID of
-the last item you received:
+Paginated services have a `ListAll` method (`ListAllOverrides` for schedule overrides)
+that returns an iterator and fetches pages as needed:
 
 ```go
 opts := &incidentio.IncidentListOptions{
-    ListOptions: incidentio.ListOptions{
-        PageSize: 25,
-        After:    "01FCNDV6P870EA6S7TK1DSYDG0", // ID of the last incident of the previous page
-    },
+    ListOptions: incidentio.ListOptions{PageSize: 100},
 }
 
-incidents, _, err := client.Incidents.List(ctx, opts)
+for incident, err := range client.Incidents.ListAll(ctx, opts) {
+    if err != nil {
+        return err // iteration stops after an error
+    }
+    fmt.Println(incident.Name)
+}
 ```
+
+To fetch a single page, use `List` with `PageSize` and `After`, where `After` is the ID
+of the last item of the previous page.
 
 ## Available Services
 

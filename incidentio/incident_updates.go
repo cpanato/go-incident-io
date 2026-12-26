@@ -2,6 +2,7 @@ package incidentio
 
 import (
 	"context"
+	"iter"
 	"net/http"
 	"net/url"
 )
@@ -39,8 +40,8 @@ type CreateIncidentUpdateOptions struct {
 	ToSeverityID       string `json:"to_severity_id,omitempty"`
 }
 
-// List returns incident updates.
-func (s *IncidentUpdatesService) List(ctx context.Context, opts *IncidentUpdateListOptions) ([]*IncidentUpdate, *http.Response, error) {
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (opts *IncidentUpdateListOptions) query() url.Values {
 	q := url.Values{}
 	if opts != nil {
 		opts.apply(q)
@@ -49,7 +50,18 @@ func (s *IncidentUpdatesService) List(ctx context.Context, opts *IncidentUpdateL
 		}
 	}
 
-	return getKey[[]*IncidentUpdate](ctx, s.client, "GET", "v2/incident_updates", q, nil, "incident_updates")
+	return q
+}
+
+// List returns incident updates.
+func (s *IncidentUpdatesService) List(ctx context.Context, opts *IncidentUpdateListOptions) ([]*IncidentUpdate, *http.Response, error) {
+	return getKey[[]*IncidentUpdate](ctx, s.client, "GET", "v2/incident_updates", opts.query(), nil, "incident_updates")
+}
+
+// ListAll iterates over all incident updates, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *IncidentUpdatesService) ListAll(ctx context.Context, opts *IncidentUpdateListOptions) iter.Seq2[*IncidentUpdate, error] {
+	return listAll[*IncidentUpdate](ctx, s.client, "v2/incident_updates", opts.query(), "incident_updates")
 }
 
 // Create posts an update to an incident.
