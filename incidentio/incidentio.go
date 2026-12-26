@@ -24,6 +24,9 @@ type Client struct {
 	BaseURL   *url.URL
 	UserAgent string
 	apiKey    string
+	retry     RetryPolicy
+	// sleep waits between retries. Tests replace it.
+	sleep func(ctx context.Context, d time.Duration) error
 
 	// Services used for talking to different parts of the Incident.io API.
 	Incidents        *IncidentsService
@@ -81,6 +84,7 @@ func NewClient(apiKey string, opts ...ClientOption) *Client {
 		BaseURL:   baseURL,
 		UserAgent: userAgent,
 		apiKey:    apiKey,
+		sleep:     sleep,
 	}
 
 	// Apply options
@@ -147,10 +151,30 @@ func (c *Client) NewRequest(method, urlStr string, body any) (*http.Request, err
 	return req, nil
 }
 
-// Do sends an API request and returns the API response.
+// Do sends an API request and returns the API response. It retries requests
+// that exceed a rate limit when the client has a RetryPolicy.
 func (c *Client) Do(ctx context.Context, req *http.Request, v any) (*http.Response, error) {
 	req = req.WithContext(ctx)
 
+	for attempt := 0; ; attempt++ {
+		resp, err := c.do(req, v)
+		wait, ok := c.retryWait(ctx, req, err, attempt)
+		if !ok {
+			return resp, err
+		}
+		if err := c.sleep(ctx, wait); err != nil {
+			return resp, err
+		}
+		if req.GetBody != nil {
+			if req.Body, err = req.GetBody(); err != nil {
+				return resp, err
+			}
+		}
+	}
+}
+
+// do sends a single request, decoding the response into v when v is not nil.
+func (c *Client) do(req *http.Request, v any) (*http.Response, error) {
 	resp, err := c.client.Do(req)
 	if err != nil {
 		return nil, err
