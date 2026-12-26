@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ListAll` iterators that follow pagination for incidents, incident updates,
   incident timeline items, actions, alerts, schedules, users and catalog entries,
   and `Schedules.ListAllOverrides`.
+- Escalations (v3): create, list (with filters and `ListAll`), get, reassign,
+  respond, cancel and check permissions.
 
 ## [0.1.0] - 2026-10-10
 

@@ -8,7 +8,7 @@ Status as of v0.1.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.
 - Build on `Client.send` and `getKey[T]` in `incidentio/request.go`.
 - Wire the service in the `Client` struct and `NewClient` (`incidentio/incidentio.go`).
 - Add every method to the `apiCalls` map in `incidentio/client_test.go` (error-path tests).
-  Methods that decode no body (`Delete`, `BulkUpdate`) are skipped in the invalid-JSON test.
+  Methods that decode no body (`Delete`, `BulkUpdate`, `Escalations.Respond`) are skipped in the invalid-JSON test.
 - Paginated endpoints get `List` and `ListAll` (see `listAll` in `incidentio/pagination.go`), sharing a
   `query()` method on the options type.
 - Use fixture-based tests with `setup()`, `testMethod`, `testQuery`, `testBody`.
@@ -23,9 +23,11 @@ incident-roles-v2, incident-types-v1, severities-v1, custom-fields-v2, actions-v
 workflows-v2, schedules-v2, schedule-overrides-v2, schedule-entries-v2 (via schedules),
 users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-entries-v3.
 
+Since v0.1.0: escalations-v3.
+
 ## Next up (suggested order)
 
-1. **Escalations and on-call**: escalations-v2, escalation-paths-v2, escalation-path-templates-v2.
+1. **Escalation paths**: escalation-paths-v3, escalation-path-templates-v3.
 2. **Incident statuses**: incident-statuses-v1 CRUD (`UpdateIncidentOptions` already uses status IDs).
 3. **Teams, follow-ups, timestamps**: teams-v3, follow-ups-v3 (v2 is legacy), incident-timestamps-v2.
 
@@ -68,7 +70,7 @@ users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-ent
 ### Platform and admin
 - api-keys-v1, ipallowlists-v1, maintenancewindows-v1, policies-v2, policy-findings-v2,
   secrets-v2, heartbeat-v2, telemetry-v2, utilities-v1, workflow-runs-v2.
-- Legacy versions to skip unless requested: actions-v2, follow-ups-v2.
+- Legacy versions to skip unless requested: actions-v2, escalations-v2, follow-ups-v2.
 
 ## Client and quality improvements
 

@@ -52,6 +52,14 @@ func TestListAll_Services(t *testing.T) {
 			},
 		},
 		{
+			"Escalations.ListAll", "/v3/escalations", "escalations",
+			url.Values{"page_size": {"2"}, "status[one_of]": {"triggered"}},
+			func(ctx context.Context, c *Client) ([]string, error) {
+				opts := &EscalationListOptions{ListOptions: page, Status: Filter{"one_of": {"triggered"}}}
+				return collect(c.Escalations.ListAll(ctx, opts), func(e *Escalation) string { return e.ID })
+			},
+		},
+		{
 			"Schedules.ListAll", "/v2/schedules", "schedules",
 			url.Values{"page_size": {"2"}},
 			func(ctx context.Context, c *Client) ([]string, error) {
