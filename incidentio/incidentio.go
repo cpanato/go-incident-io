@@ -26,10 +26,11 @@ type Client struct {
 	apiKey    string
 
 	// Services used for talking to different parts of the Incident.io API.
-	Incidents     *IncidentsService
-	Severities    *SeveritiesService
-	IncidentTypes *IncidentTypesService
-	IncidentRoles *IncidentRolesService
+	Incidents        *IncidentsService
+	Severities       *SeveritiesService
+	IncidentTypes    *IncidentTypesService
+	IncidentRoles    *IncidentRolesService
+	IncidentStatuses *IncidentStatusesService
 
 	IncidentUpdates       *IncidentUpdatesService
 	IncidentTimelineItems *IncidentTimelineItemsService
@@ -92,6 +93,7 @@ func NewClient(apiKey string, opts ...ClientOption) *Client {
 	c.Severities = &SeveritiesService{client: c}
 	c.IncidentTypes = &IncidentTypesService{client: c}
 	c.IncidentRoles = &IncidentRolesService{client: c}
+	c.IncidentStatuses = &IncidentStatusesService{client: c}
 	c.Alerts = &AlertsService{client: c}
 	c.AlertSources = &AlertSourcesService{client: c}
 	c.Escalations = &EscalationsService{client: c}
