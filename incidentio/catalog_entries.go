@@ -3,6 +3,7 @@ package incidentio
 import (
 	"context"
 	"fmt"
+	"iter"
 	"net/http"
 	"net/url"
 )
@@ -87,8 +88,8 @@ type BulkUpdateCatalogEntriesOptions struct {
 	UpdateAttributes []string               `json:"update_attributes,omitempty"`
 }
 
-// List returns the entries of a catalog type.
-func (s *CatalogEntriesService) List(ctx context.Context, opts *CatalogEntryListOptions) ([]*CatalogEntry, *http.Response, error) {
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (opts *CatalogEntryListOptions) query() url.Values {
 	q := url.Values{}
 	if opts != nil {
 		opts.apply(q)
@@ -100,7 +101,18 @@ func (s *CatalogEntriesService) List(ctx context.Context, opts *CatalogEntryList
 		}
 	}
 
-	return getKey[[]*CatalogEntry](ctx, s.client, "GET", "v3/catalog_entries", q, nil, "catalog_entries")
+	return q
+}
+
+// List returns the entries of a catalog type.
+func (s *CatalogEntriesService) List(ctx context.Context, opts *CatalogEntryListOptions) ([]*CatalogEntry, *http.Response, error) {
+	return getKey[[]*CatalogEntry](ctx, s.client, "GET", "v3/catalog_entries", opts.query(), nil, "catalog_entries")
+}
+
+// ListAll iterates over all entries of a catalog type, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *CatalogEntriesService) ListAll(ctx context.Context, opts *CatalogEntryListOptions) iter.Seq2[*CatalogEntry, error] {
+	return listAll[*CatalogEntry](ctx, s.client, "v3/catalog_entries", opts.query(), "catalog_entries")
 }
 
 // Get returns a single catalog entry.

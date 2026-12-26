@@ -9,6 +9,8 @@ Status as of v0.1.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.
 - Wire the service in the `Client` struct and `NewClient` (`incidentio/incidentio.go`).
 - Add every method to the `apiCalls` map in `incidentio/client_test.go` (error-path tests).
   Methods that decode no body (`Delete`, `BulkUpdate`) are skipped in the invalid-JSON test.
+- Paginated endpoints get `List` and `ListAll` (see `listAll` in `incidentio/pagination.go`), sharing a
+  `query()` method on the options type.
 - Use fixture-based tests with `setup()`, `testMethod`, `testQuery`, `testBody`.
 - Expose deeply nested, rarely used structures as `json.RawMessage` (see `alert_sources.go`).
 - Update the README "Available Services" and "API Coverage" lists and `CHANGELOG.md`.
@@ -25,10 +27,7 @@ users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-ent
 
 1. **Escalations and on-call**: escalations-v2, escalation-paths-v2, escalation-path-templates-v2.
 2. **Incident statuses**: incident-statuses-v1 CRUD (`UpdateIncidentOptions` already uses status IDs).
-3. **Pagination cursor**: list methods return only items and `*http.Response`, so callers cannot
-   read `pagination_meta.after`. Options: a result wrapper, `ListAll` iterators, or a cursor accessor.
-   Needs a decision before changing the public API.
-4. **Teams, follow-ups, timestamps**: teams-v3, follow-ups-v3 (v2 is legacy), incident-timestamps-v2.
+3. **Teams, follow-ups, timestamps**: teams-v3, follow-ups-v3 (v2 is legacy), incident-timestamps-v2.
 
 ## Backlog by area
 
@@ -76,7 +75,6 @@ users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-ent
 - **Webhooks**: `webhooks.go` is a placeholder (the spec only documents webhook events).
   Decide between removing it, or adding signature verification and typed event payloads.
 - **Retries and rate limiting**: honour `429` and `Retry-After`; optional retry policy.
-- **Pagination helpers**: see item 3 above.
 - **Examples**: runnable `example_test.go` snippets for common flows.
 - **Release process**: releases use signed tags via gitsign; `tag.gpgsign` is off, so use
   `git tag -s`. Consider automating release notes from `CHANGELOG.md`.

@@ -3,6 +3,7 @@ package incidentio
 import (
 	"context"
 	"fmt"
+	"iter"
 	"net/http"
 	"net/url"
 )
@@ -50,8 +51,8 @@ type UpdateActionOptions struct {
 	AssigneeID  string `json:"assignee_id,omitempty"`
 }
 
-// List returns a list of actions.
-func (s *ActionsService) List(ctx context.Context, opts *ActionListOptions) ([]*Action, *http.Response, error) {
+// query encodes the options as query parameters. It is safe to call on a nil receiver.
+func (opts *ActionListOptions) query() url.Values {
 	q := url.Values{}
 	if opts != nil {
 		opts.apply(q)
@@ -65,7 +66,18 @@ func (s *ActionsService) List(ctx context.Context, opts *ActionListOptions) ([]*
 		addFilter(q, "updated_at", opts.UpdatedAt)
 	}
 
-	return getKey[[]*Action](ctx, s.client, "GET", "v3/actions", q, nil, "actions")
+	return q
+}
+
+// List returns a list of actions.
+func (s *ActionsService) List(ctx context.Context, opts *ActionListOptions) ([]*Action, *http.Response, error) {
+	return getKey[[]*Action](ctx, s.client, "GET", "v3/actions", opts.query(), nil, "actions")
+}
+
+// ListAll iterates over all actions, fetching pages as needed. It starts
+// after opts.After when set, and stops at the first error.
+func (s *ActionsService) ListAll(ctx context.Context, opts *ActionListOptions) iter.Seq2[*Action, error] {
+	return listAll[*Action](ctx, s.client, "v3/actions", opts.query(), "actions")
 }
 
 // Get returns a single action.
