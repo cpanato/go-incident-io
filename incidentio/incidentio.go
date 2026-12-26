@@ -46,6 +46,9 @@ type Client struct {
 	AlertSources *AlertSourcesService
 	Escalations  *EscalationsService
 
+	EscalationPaths         *EscalationPathsService
+	EscalationPathTemplates *EscalationPathTemplatesService
+
 	CatalogTypes   *CatalogTypesService
 	CatalogEntries *CatalogEntriesService
 }
@@ -92,6 +95,8 @@ func NewClient(apiKey string, opts ...ClientOption) *Client {
 	c.Alerts = &AlertsService{client: c}
 	c.AlertSources = &AlertSourcesService{client: c}
 	c.Escalations = &EscalationsService{client: c}
+	c.EscalationPaths = &EscalationPathsService{client: c}
+	c.EscalationPathTemplates = &EscalationPathTemplatesService{client: c}
 	c.CatalogTypes = &CatalogTypesService{client: c}
 	c.CatalogEntries = &CatalogEntriesService{client: c}
 	c.IncidentUpdates = &IncidentUpdatesService{client: c}
