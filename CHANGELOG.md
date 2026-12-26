@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `WithRetryPolicy` option to wait and retry requests that exceed a rate limit.
+  Retries are off by default.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

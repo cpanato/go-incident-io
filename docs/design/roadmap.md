@@ -73,7 +73,8 @@ escalations-v3, escalation-paths-v3, escalation-path-templates-v3, incident-stat
 
 - **Webhooks**: `webhooks.go` is a placeholder (the spec only documents webhook events).
   Decide between removing it, or adding signature verification and typed event payloads.
-- **Retries and rate limiting**: honour `429` and `Retry-After`; optional retry policy.
+- **Retries**: `WithRetryPolicy` only covers `429`. Consider `5xx` and network errors for requests that
+  are safe to repeat.
 - **Examples**: runnable `example_test.go` snippets for common flows.
 - **Release process**: releases use signed tags via gitsign; `tag.gpgsign` is off, so use
   `git tag -s`. Consider automating release notes from `CHANGELOG.md`.

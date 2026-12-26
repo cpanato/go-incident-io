@@ -206,6 +206,19 @@ if err != nil {
 }
 ```
 
+### Rate limits
+
+By default, a request that exceeds a rate limit fails with a `429` error. To wait and
+retry instead, set a retry policy:
+
+```go
+client := incidentio.NewClient("YOUR-API-KEY-HERE",
+    incidentio.WithRetryPolicy(incidentio.RetryPolicy{
+        MaxRetries: 3,
+        MaxWait:    30 * time.Second, // return the error if the API asks to wait longer
+    }))
+```
+
 ### Pagination
 
 Paginated services have a `ListAll` method (`ListAllOverrides` for schedule overrides)
