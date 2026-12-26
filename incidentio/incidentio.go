@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -176,29 +177,90 @@ func CheckResponse(r *http.Response) error {
 	if err == nil && data != nil {
 		_ = json.Unmarshal(data, errorResponse)
 	}
+	if errorResponse.Detail == "" {
+		errorResponse.Detail = errorResponse.summary()
+	}
 
 	return errorResponse
 }
 
 // ErrorResponse represents an error response from the API.
 type ErrorResponse struct {
-	Response *http.Response
-	Type     string `json:"type"`
-	Status   int    `json:"status"`
-	Detail   string `json:"detail"`
-	Errors   []struct {
-		Code   string `json:"code"`
-		Detail string `json:"detail"`
-		Source struct {
-			Pointer string `json:"pointer"`
-		} `json:"source"`
-	} `json:"errors"`
+	Response *http.Response `json:"-"`
+	Type     string         `json:"type"`
+	Status   int            `json:"status"`
+	// RequestID identifies the request when contacting incident.io support.
+	RequestID string `json:"request_id"`
+	// Detail is a summary of the error. The API does not document this field, so
+	// CheckResponse fills it with the messages in Errors when it is missing.
+	Detail string        `json:"detail"`
+	Errors []ErrorDetail `json:"errors"`
+	// RateLimit is only set when a rate limit was exceeded.
+	RateLimit *ErrorRateLimit `json:"rate_limit,omitempty"`
+}
+
+// ErrorDetail is one of the errors that caused a request to fail.
+type ErrorDetail struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+	// Detail is not documented by the API. Use Message instead.
+	Detail   string            `json:"detail"`
+	Metadata map[string]string `json:"metadata,omitempty"`
+	Source   ErrorSource       `json:"source"`
+}
+
+// ErrorSource points to the request field that caused an error.
+type ErrorSource struct {
+	Field   string `json:"field"`
+	Pointer string `json:"pointer"`
+}
+
+// ErrorRateLimit describes the rate limit that a request exceeded.
+type ErrorRateLimit struct {
+	Name string `json:"name"`
+	// Limit is the maximum number of requests per minute.
+	Limit      int       `json:"limit"`
+	Remaining  int       `json:"remaining"`
+	RetryAfter Timestamp `json:"retry_after"`
 }
 
 func (r *ErrorResponse) Error() string {
+	msg := r.Detail
+	if msg == "" {
+		msg = r.summary()
+	}
+	if r.RequestID != "" {
+		msg += fmt.Sprintf(" (request ID: %s)", r.RequestID)
+	}
+
 	return fmt.Sprintf("%v %v: %d %v",
 		r.Response.Request.Method, r.Response.Request.URL,
-		r.Response.StatusCode, r.Detail)
+		r.Response.StatusCode, msg)
+}
+
+// summary joins the messages in Errors, each prefixed by the field that caused
+// it. Without any, it falls back to the error type and then the HTTP status.
+func (r *ErrorResponse) summary() string {
+	var msgs []string
+	for _, e := range r.Errors {
+		switch {
+		case e.Message == "":
+			continue
+		case e.Source.Field != "":
+			msgs = append(msgs, e.Source.Field+": "+e.Message)
+		default:
+			msgs = append(msgs, e.Message)
+		}
+	}
+
+	switch {
+	case len(msgs) > 0:
+		return strings.Join(msgs, "; ")
+	case r.Type != "":
+		return r.Type
+	default:
+		return http.StatusText(r.Response.StatusCode)
+	}
 }
 
 // ListOptions specifies the optional parameters to various List methods.

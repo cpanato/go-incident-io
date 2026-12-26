@@ -194,10 +194,13 @@ The client provides detailed error information:
 ```go
 incident, resp, err := client.Incidents.Get(ctx, "invalid-id")
 if err != nil {
-    if errResp, ok := err.(*incidentio.ErrorResponse); ok {
-        fmt.Printf("API Error: %s (Status: %d)\n", errResp.Detail, errResp.Status)
-        fmt.Printf("Request: %s %s\n", errResp.Response.Request.Method,
-            errResp.Response.Request.URL)
+    var errResp *incidentio.ErrorResponse
+    if errors.As(err, &errResp) {
+        fmt.Printf("API error: %s (status: %d, request ID: %s)\n",
+            errResp.Detail, errResp.Response.StatusCode, errResp.RequestID)
+        for _, e := range errResp.Errors {
+            fmt.Printf("- %s: %s %s\n", e.Code, e.Message, e.Source.Field)
+        }
     }
     return
 }
