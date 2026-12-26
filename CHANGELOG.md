@@ -32,7 +32,7 @@ First tagged release.
 
 - Share request and decode helpers across all services, with no change to the
   public API (#18).
-- Require Go 1.27.2 and update golangci-lint to v2.14 (#15).
+- Use Go 1.27.2 in CI and update golangci-lint to v2.14 (#15).
 - Raise test coverage to over 97% (#17).
 
 [0.1.0]: https://github.com/cpanato/go-incident-io/releases/tag/v0.1.0
