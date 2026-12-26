@@ -1,6 +1,6 @@
 # Roadmap: remaining API coverage and improvements
 
-Status as of v0.1.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.json`
+Status as of v0.2.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.json`
 (index: `https://docs.incident.io/llms.txt`).
 
 ## Conventions for new services
@@ -16,20 +16,17 @@ Status as of v0.1.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.
 - Update the README "Available Services" and "API Coverage" lists and `CHANGELOG.md`.
 - One PR per area; run `gofmt`, `go vet`, `go test -race -cover ./...`, `golangci-lint run`.
 
-## Implemented (v0.1.0)
+## Implemented (v0.2.0)
 
 incidents-v2, incident-updates-v2, incident-timeline-items-v2, incident-participants-v2,
 incident-roles-v2, incident-types-v1, severities-v1, custom-fields-v2, actions-v3,
 workflows-v2, schedules-v2, schedule-overrides-v2, schedule-entries-v2 (via schedules),
-users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-entries-v3.
-
-Since v0.1.0: escalations-v3.
+users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-entries-v3,
+escalations-v3, escalation-paths-v3, escalation-path-templates-v3, incident-statuses-v1.
 
 ## Next up (suggested order)
 
-1. **Escalation paths**: escalation-paths-v3, escalation-path-templates-v3.
-2. **Incident statuses**: incident-statuses-v1 CRUD (`UpdateIncidentOptions` already uses status IDs).
-3. **Teams, follow-ups, timestamps**: teams-v3, follow-ups-v3 (v2 is legacy), incident-timestamps-v2.
+1. **Teams, follow-ups, timestamps**: teams-v3, follow-ups-v3 (v2 is legacy), incident-timestamps-v2.
 
 ## Backlog by area
 
@@ -70,7 +67,7 @@ Since v0.1.0: escalations-v3.
 ### Platform and admin
 - api-keys-v1, ipallowlists-v1, maintenancewindows-v1, policies-v2, policy-findings-v2,
   secrets-v2, heartbeat-v2, telemetry-v2, utilities-v1, workflow-runs-v2.
-- Legacy versions to skip unless requested: actions-v2, escalations-v2, follow-ups-v2.
+- Legacy versions to skip unless requested: actions-v2, escalations-v2, escalation-paths-v2, follow-ups-v2.
 
 ## Client and quality improvements
 
