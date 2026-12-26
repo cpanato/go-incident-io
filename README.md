@@ -235,6 +235,7 @@ The client provides access to the following Incident.io API resources:
 - **Severities** - List available severity levels
 - **IncidentTypes** - List available incident types
 - **IncidentRoles** - List available incident roles
+- **IncidentStatuses** - Create, list, get, update and delete incident statuses
 - **CustomFields** - Create, list, get, update and delete custom fields
 - **Users** - List and get users in your organization
 - **IncidentUpdates** - List and post incident updates
@@ -260,6 +261,7 @@ This client currently implements the core functionality of the Incident.io API. 
 - ✅ Severities (List)
 - ✅ Incident Types (List)
 - ✅ Incident Roles (List)
+- ✅ Incident Statuses (Create, List, Get, Update, Delete)
 - ✅ Custom Fields (Create, List, Get, Update, Delete)
 - ✅ Users (List, Get)
 - ✅ Incident Updates (List, Create)
