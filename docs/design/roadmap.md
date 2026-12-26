@@ -1,6 +1,6 @@
 # Roadmap: remaining API coverage and improvements
 
-Status as of v0.1.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.json`
+Status as of v0.2.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.json`
 (index: `https://docs.incident.io/llms.txt`).
 
 ## Conventions for new services
@@ -16,14 +16,13 @@ Status as of v0.1.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.
 - Update the README "Available Services" and "API Coverage" lists and `CHANGELOG.md`.
 - One PR per area; run `gofmt`, `go vet`, `go test -race -cover ./...`, `golangci-lint run`.
 
-## Implemented (v0.1.0)
+## Implemented (v0.2.0)
 
 incidents-v2, incident-updates-v2, incident-timeline-items-v2, incident-participants-v2,
 incident-roles-v2, incident-types-v1, severities-v1, custom-fields-v2, actions-v3,
 workflows-v2, schedules-v2, schedule-overrides-v2, schedule-entries-v2 (via schedules),
-users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-entries-v3.
-
-Since v0.1.0: escalations-v3.
+users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-entries-v3,
+escalations-v3.
 
 ## Next up (suggested order)
 

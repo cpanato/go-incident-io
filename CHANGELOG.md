@@ -7,20 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
 ### Added
 
 - `ListAll` iterators that follow pagination for incidents, incident updates,
   incident timeline items, actions, alerts, schedules, users and catalog entries,
-  and `Schedules.ListAllOverrides`.
+  and `Schedules.ListAllOverrides` (#30).
 - Escalations (v3): create, list (with filters and `ListAll`), get, reassign,
-  respond, cancel and check permissions.
+  respond, cancel and check permissions (#31).
 - `ErrorResponse` exposes the request ID, rate limit details, and the message,
-  field and metadata of each error.
+  field and metadata of each error (#32).
+
+### Changed
+
+- `ErrorResponse.Errors` is a slice of the named type `ErrorDetail` instead of an
+  anonymous struct. Code that reads its fields is unaffected (#32).
+- Use Go 1.27.5 in CI and update golangci-lint to v2.16 (#29).
 
 ### Fixed
 
 - API errors now include the message returned by the API. `ErrorResponse.Detail`
-  was always empty, because the API returns messages in `errors`.
+  was always empty, because the API returns messages in `errors` (#32).
 
 ## [0.1.0] - 2026-10-10
 
@@ -52,5 +60,6 @@ First tagged release.
 - Use Go 1.27.2 in CI and update golangci-lint to v2.14 (#15).
 - Raise test coverage to over 97% (#17).
 
-[Unreleased]: https://github.com/cpanato/go-incident-io/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/cpanato/go-incident-io/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/cpanato/go-incident-io/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/cpanato/go-incident-io/releases/tag/v0.1.0
