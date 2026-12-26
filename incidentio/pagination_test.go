@@ -60,6 +60,22 @@ func TestListAll_Services(t *testing.T) {
 			},
 		},
 		{
+			"EscalationPaths.ListAll", "/v3/escalation_paths", "escalation_paths",
+			url.Values{"page_size": {"2"}},
+			func(ctx context.Context, c *Client) ([]string, error) {
+				opts := &EscalationPathListOptions{ListOptions: page}
+				return collect(c.EscalationPaths.ListAll(ctx, opts), func(p *EscalationPath) string { return p.ID })
+			},
+		},
+		{
+			"EscalationPathTemplates.ListAll", "/v3/escalation_path_templates", "escalation_path_templates",
+			url.Values{"page_size": {"2"}, "search": {"team"}},
+			func(ctx context.Context, c *Client) ([]string, error) {
+				opts := &EscalationPathTemplateListOptions{ListOptions: page, Search: "team"}
+				return collect(c.EscalationPathTemplates.ListAll(ctx, opts), func(p *EscalationPathTemplate) string { return p.ID })
+			},
+		},
+		{
 			"Schedules.ListAll", "/v2/schedules", "schedules",
 			url.Values{"page_size": {"2"}},
 			func(ctx context.Context, c *Client) ([]string, error) {

@@ -232,8 +232,42 @@ func apiCalls(c *Client) map[string]func(ctx context.Context) error {
 			_, _, err := c.Escalations.CheckPermissions(ctx, "x", nil)
 			return err
 		},
-		"Alerts.List": func(ctx context.Context) error { _, _, err := c.Alerts.List(ctx, nil); return err },
-		"Alerts.Get":  func(ctx context.Context) error { _, _, err := c.Alerts.Get(ctx, "x"); return err },
+		"EscalationPaths.List": func(ctx context.Context) error {
+			_, _, err := c.EscalationPaths.List(ctx, nil)
+			return err
+		},
+		"EscalationPaths.Get": func(ctx context.Context) error {
+			_, _, err := c.EscalationPaths.Get(ctx, "x")
+			return err
+		},
+		"EscalationPaths.Create": func(ctx context.Context) error {
+			_, _, err := c.EscalationPaths.Create(ctx, &CreateEscalationPathOptions{})
+			return err
+		},
+		"EscalationPaths.Update": func(ctx context.Context) error {
+			_, _, err := c.EscalationPaths.Update(ctx, "x", &UpdateEscalationPathOptions{})
+			return err
+		},
+		"EscalationPaths.Delete": func(ctx context.Context) error { _, err := c.EscalationPaths.Delete(ctx, "x"); return err },
+		"EscalationPathTemplates.List": func(ctx context.Context) error {
+			_, _, err := c.EscalationPathTemplates.List(ctx, nil)
+			return err
+		},
+		"EscalationPathTemplates.Get": func(ctx context.Context) error {
+			_, _, err := c.EscalationPathTemplates.Get(ctx, "x")
+			return err
+		},
+		"EscalationPathTemplates.Create": func(ctx context.Context) error {
+			_, _, err := c.EscalationPathTemplates.Create(ctx, &CreateEscalationPathTemplateOptions{})
+			return err
+		},
+		"EscalationPathTemplates.Update": func(ctx context.Context) error {
+			_, _, err := c.EscalationPathTemplates.Update(ctx, "x", &UpdateEscalationPathTemplateOptions{})
+			return err
+		},
+		"EscalationPathTemplates.Delete": func(ctx context.Context) error { _, err := c.EscalationPathTemplates.Delete(ctx, "x"); return err },
+		"Alerts.List":                    func(ctx context.Context) error { _, _, err := c.Alerts.List(ctx, nil); return err },
+		"Alerts.Get":                     func(ctx context.Context) error { _, _, err := c.Alerts.Get(ctx, "x"); return err },
 		"Alerts.Resolve": func(ctx context.Context) error {
 			_, _, err := c.Alerts.Resolve(ctx, "x")
 			return err
