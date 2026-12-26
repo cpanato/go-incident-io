@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   respond, cancel and check permissions (#31).
 - Escalation paths and escalation path templates (v3): create, list (with
   `ListAll`), get, update and archive (#34).
+- Incident statuses: create, list, get, update and delete (#35).
 - `ErrorResponse` exposes the request ID, rate limit details, and the message,
   field and metadata of each error (#32).
 

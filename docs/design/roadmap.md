@@ -22,12 +22,11 @@ incidents-v2, incident-updates-v2, incident-timeline-items-v2, incident-particip
 incident-roles-v2, incident-types-v1, severities-v1, custom-fields-v2, actions-v3,
 workflows-v2, schedules-v2, schedule-overrides-v2, schedule-entries-v2 (via schedules),
 users-v2 (List, Get), alerts-v2, alert-sources-v2, catalog-types-v3, catalog-entries-v3,
-escalations-v3, escalation-paths-v3, escalation-path-templates-v3.
+escalations-v3, escalation-paths-v3, escalation-path-templates-v3, incident-statuses-v1.
 
 ## Next up (suggested order)
 
-1. **Incident statuses**: incident-statuses-v1 CRUD (`UpdateIncidentOptions` already uses status IDs).
-2. **Teams, follow-ups, timestamps**: teams-v3, follow-ups-v3 (v2 is legacy), incident-timestamps-v2.
+1. **Teams, follow-ups, timestamps**: teams-v3, follow-ups-v3 (v2 is legacy), incident-timestamps-v2.
 
 ## Backlog by area
 
