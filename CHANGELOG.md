@@ -5,14 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Added
-
-- `WithRetryPolicy` option to wait and retry requests that exceed a rate limit.
-  Retries are off by default.
-
 ## [0.2.0] - 2026-12-26
+
+Final release. This project is no longer maintained. Use the
+[official Go SDK](https://github.com/incident-io/sdk-go) instead.
+
+### Deprecated
+
+- The whole module, in favour of the official Go SDK.
+
+### Known issues
+
+- `ScheduleConfig` does not match the API specification: it leaves out the users
+  and handovers of each rotation. Do not use `Schedules.Create` or
+  `Schedules.Update` with a `Config`, because it may remove people from an on-call
+  schedule. This also affects v0.1.0.
 
 ### Added
 
@@ -24,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Escalation paths and escalation path templates (v3): create, list (with
   `ListAll`), get, update and archive (#34).
 - Incident statuses: create, list, get, update and delete (#35).
+- `WithRetryPolicy` option to wait and retry requests that exceed a rate limit.
+  Retries are off by default (#36).
 - `ErrorResponse` exposes the request ID, rate limit details, and the message,
   field and metadata of each error (#32).
 
@@ -68,6 +77,5 @@ First tagged release.
 - Use Go 1.27.2 in CI and update golangci-lint to v2.14 (#15).
 - Raise test coverage to over 97% (#17).
 
-[Unreleased]: https://github.com/cpanato/go-incident-io/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/cpanato/go-incident-io/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/cpanato/go-incident-io/releases/tag/v0.1.0

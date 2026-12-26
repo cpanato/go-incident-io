@@ -2,6 +2,17 @@
 
 A Go client library for the [Incident.io API](https://api-docs.incident.io/).
 
+> [!IMPORTANT]
+> This project is no longer maintained. Use the
+> [official Go SDK](https://github.com/incident-io/sdk-go) instead. It covers every
+> endpoint and is generated from the API specification. Existing versions of this
+> module remain available.
+
+> [!WARNING]
+> Do not use `Schedules.Create` or `Schedules.Update` with a `Config`. `ScheduleConfig`
+> does not match the API specification: it leaves out the users and handovers of each
+> rotation, so sending it may remove people from an on-call schedule.
+
 ## Installation
 
 ```bash
@@ -282,7 +293,7 @@ This client currently implements the core functionality of the Incident.io API. 
 - ✅ Incident Participants (List)
 - ✅ Actions v3 (Create, List, Get, Update, Delete)
 - ✅ Workflows (Create, List, Get, Update, Delete)
-- ✅ Schedules (CRUD, entries, overrides)
+- ⚠️ Schedules (CRUD, entries, overrides). Do not create or update schedules with a `Config`: see the warning above
 - ✅ Alerts (List, Get, Resolve, AddTags, RemoveTags, SetTags)
 - ✅ Escalations v3 (Create, List, Get, Reassign, Respond, Cancel, CheckPermissions)
 - ✅ Escalation Paths v3 (Create, List, Get, Update, Delete)

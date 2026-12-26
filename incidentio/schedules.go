@@ -62,6 +62,9 @@ type CurrentShift struct {
 }
 
 // ScheduleConfig represents schedule configuration.
+//
+// WARNING: it does not match the API specification. It leaves out the users and
+// handovers of each rotation, so do not send it to the API.
 type ScheduleConfig struct {
 	Rotations []RotationConfig `json:"rotations"`
 }
@@ -217,11 +220,17 @@ func (s *SchedulesService) Get(ctx context.Context, id string) (*Schedule, *http
 }
 
 // Create creates a new schedule.
+//
+// WARNING: do not set Config. ScheduleConfig leaves out the users and handovers
+// of each rotation, so the new schedule may have nobody on call.
 func (s *SchedulesService) Create(ctx context.Context, opts *CreateScheduleOptions) (*Schedule, *http.Response, error) {
 	return getKey[*Schedule](ctx, s.client, "POST", "v2/schedules", nil, opts, "schedule")
 }
 
 // Update updates a schedule.
+//
+// WARNING: do not set Config. ScheduleConfig leaves out the users and handovers
+// of each rotation, so this may remove people from an on-call schedule.
 func (s *SchedulesService) Update(ctx context.Context, id string, opts *UpdateScheduleOptions) (*Schedule, *http.Response, error) {
 	return getKey[*Schedule](ctx, s.client, "PUT", fmt.Sprintf("v2/schedules/%s", id), nil, opts, "schedule")
 }
