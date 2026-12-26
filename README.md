@@ -241,6 +241,7 @@ The client provides access to the following Incident.io API resources:
 - **Workflows** - Create, list, get, update and delete workflows
 - **Schedules** - Manage on-call schedules, entries and overrides
 - **Alerts** - List (with filters), get, resolve and manage tags
+- **Escalations** - Create, list (with filters), get, reassign, respond to, cancel and check permissions
 - **AlertSources** - Create, list, get, update and delete alert sources
 - **CatalogTypes** - Create, list, get, update, update schema and delete catalog types
 - **CatalogEntries** - Create, list, get, update, bulk update and delete catalog entries
@@ -263,6 +264,7 @@ This client currently implements the core functionality of the Incident.io API. 
 - ✅ Workflows (Create, List, Get, Update, Delete)
 - ✅ Schedules (CRUD, entries, overrides)
 - ✅ Alerts (List, Get, Resolve, AddTags, RemoveTags, SetTags)
+- ✅ Escalations v3 (Create, List, Get, Reassign, Respond, Cancel, CheckPermissions)
 - ✅ Alert Sources (Create, List, Get, Update, Delete)
 - ✅ Catalog Types (Create, List, Get, Update, UpdateSchema, Delete)
 - ✅ Catalog Entries (Create, List, Get, Update, BulkUpdate, Delete)

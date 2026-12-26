@@ -212,7 +212,26 @@ func apiCalls(c *Client) map[string]func(ctx context.Context) error {
 			_, _, err := c.IncidentParticipants.List(ctx, "x")
 			return err
 		},
-		"Users.Get":   func(ctx context.Context) error { _, _, err := c.Users.Get(ctx, "x"); return err },
+		"Users.Get":        func(ctx context.Context) error { _, _, err := c.Users.Get(ctx, "x"); return err },
+		"Escalations.List": func(ctx context.Context) error { _, _, err := c.Escalations.List(ctx, nil); return err },
+		"Escalations.Get":  func(ctx context.Context) error { _, _, err := c.Escalations.Get(ctx, "x"); return err },
+		"Escalations.Create": func(ctx context.Context) error {
+			_, _, err := c.Escalations.Create(ctx, &CreateEscalationOptions{})
+			return err
+		},
+		"Escalations.Reassign": func(ctx context.Context) error {
+			_, _, err := c.Escalations.Reassign(ctx, "x", &ReassignEscalationOptions{})
+			return err
+		},
+		"Escalations.Respond": func(ctx context.Context) error {
+			_, err := c.Escalations.Respond(ctx, "x", &RespondEscalationOptions{Response: EscalationResponseAck})
+			return err
+		},
+		"Escalations.Cancel": func(ctx context.Context) error { _, err := c.Escalations.Cancel(ctx, "x"); return err },
+		"Escalations.CheckPermissions": func(ctx context.Context) error {
+			_, _, err := c.Escalations.CheckPermissions(ctx, "x", nil)
+			return err
+		},
 		"Alerts.List": func(ctx context.Context) error { _, _, err := c.Alerts.List(ctx, nil); return err },
 		"Alerts.Get":  func(ctx context.Context) error { _, _, err := c.Alerts.Get(ctx, "x"); return err },
 		"Alerts.Resolve": func(ctx context.Context) error {
@@ -375,8 +394,9 @@ func TestServices_InvalidJSON(t *testing.T) {
 	defer closeServer()
 
 	for name, call := range apiCalls(c) {
-		// Delete and BulkUpdate do not decode a body.
-		if strings.Contains(name, "Delete") || strings.Contains(name, "BulkUpdate") {
+		// These methods do not decode a body.
+		if strings.Contains(name, "Delete") || strings.Contains(name, "BulkUpdate") ||
+			name == "Escalations.Respond" || name == "Escalations.Cancel" {
 			continue
 		}
 		t.Run(name, func(t *testing.T) {
