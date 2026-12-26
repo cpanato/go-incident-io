@@ -189,9 +189,20 @@ func apiCalls(c *Client) map[string]func(ctx context.Context) error {
 			_, _, err := c.Incidents.ImportPostmortemDocument(ctx, "x", "t", "c")
 			return err
 		},
-		"Severities.List":    func(ctx context.Context) error { _, _, err := c.Severities.List(ctx); return err },
-		"IncidentTypes.List": func(ctx context.Context) error { _, _, err := c.IncidentTypes.List(ctx); return err },
-		"IncidentRoles.List": func(ctx context.Context) error { _, _, err := c.IncidentRoles.List(ctx); return err },
+		"Severities.List":       func(ctx context.Context) error { _, _, err := c.Severities.List(ctx); return err },
+		"IncidentTypes.List":    func(ctx context.Context) error { _, _, err := c.IncidentTypes.List(ctx); return err },
+		"IncidentRoles.List":    func(ctx context.Context) error { _, _, err := c.IncidentRoles.List(ctx); return err },
+		"IncidentStatuses.List": func(ctx context.Context) error { _, _, err := c.IncidentStatuses.List(ctx); return err },
+		"IncidentStatuses.Get":  func(ctx context.Context) error { _, _, err := c.IncidentStatuses.Get(ctx, "x"); return err },
+		"IncidentStatuses.Create": func(ctx context.Context) error {
+			_, _, err := c.IncidentStatuses.Create(ctx, &CreateIncidentStatusOptions{})
+			return err
+		},
+		"IncidentStatuses.Update": func(ctx context.Context) error {
+			_, _, err := c.IncidentStatuses.Update(ctx, "x", &UpdateIncidentStatusOptions{})
+			return err
+		},
+		"IncidentStatuses.Delete": func(ctx context.Context) error { _, err := c.IncidentStatuses.Delete(ctx, "x"); return err },
 		"IncidentUpdates.List": func(ctx context.Context) error {
 			_, _, err := c.IncidentUpdates.List(ctx, nil)
 			return err
