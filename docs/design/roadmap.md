@@ -1,5 +1,7 @@
 # Roadmap: remaining API coverage and improvements
 
+This project is no longer maintained, so nothing below is planned.
+
 Status as of v0.2.0. Specs live at `https://docs.incident.io/openapi/tags/<tag>.json`
 (index: `https://docs.incident.io/llms.txt`).
 
